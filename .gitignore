@@ -1,4 +1,11 @@
 *.csv
 *.pdf
 *.py
+*.cpg
+*.dbf
+*.prj
+*.shp
+*.shx
+*.xml
 **/.DS_Store
+/DistrictAreas2425/
