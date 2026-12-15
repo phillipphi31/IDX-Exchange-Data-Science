@@ -16,7 +16,8 @@ Afterwards, we implemented geospatial analysis on the previously cleaned dataset
 
 ### Models Tested
 
-We tested linear regression, decision tree, random forest, XGBoost, and LightGBM models. With regard to our geospatial analysis version, the linear regression and decision tree models performed the worst since they had the worst metrics for R^2, MdAPE, MAPE, MedAE, MAE, and RMSE. There is a significant jump in test results with our Random Forest, XGBoost, and LightGBM models, each performing with an R^2 value of at least 0.77. In terms of testing data, Random Forest did best with R^2, MdAPE, MAPE, MedAE, MAE, and RMSE scores of 0.8106, 8.33, 13.27, 74584.08, 199301.71, and 602922.63, respectively. 
+We tested linear regression, decision tree, random forest, XGBoost, and LightGBM models. With regard to our geospatial analysis version, the linear regression and decision tree models performed the worst since they had the worst metrics for R^2, MdAPE, MAPE, MedAE, MAE, and RMSE. There is a significant jump in test results with our Random Forest, XGBoost, and LightGBM models, each performing with an R^2 value of at least 0.77. 
 
+Our final model was LightGBM because our validation set testing showed the most promising results with it, and our R^2, MdAPE, MAPE, MedAE, MAE, and RMSE results were 0.8066, 7.59, 11.76, 68538.32, 183832.25, and 609331.81, respectively.
 
 
