@@ -9,3 +9,4 @@
 *.xml
 **/.DS_Store
 /DistrictAreas2425/
+!/metrics_summary.csv
