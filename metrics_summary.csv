@@ -1,0 +1,8 @@
+Model,Split,Actual sale-price band,Homes,MdAPE (%),MAPE (%),MAE ($),RMSE ($),R²
+Final geospatial LightGBM,April 2026 test,Overall,10080,7.59,11.76,183832.25,609331.81,0.8066
+Final geospatial LightGBM,April 2026 test,Under $500k,1390,7.63,16.78,52288.68,92966.53,-0.2007
+Final geospatial LightGBM,April 2026 test,$500k–$1m,4126,5.71,8.63,63661.7,97928.22,0.4968
+Final geospatial LightGBM,April 2026 test,$1m–$2m,3105,8.86,11.57,164014.07,245488.1,0.1986
+Final geospatial LightGBM,April 2026 test,$2m–$5m,1281,11.85,14.79,438624.73,619701.39,0.2918
+Final geospatial LightGBM,April 2026 test,$5m–$10m,147,20.94,25.52,1745386.44,2273211.04,-1.679
+Final geospatial LightGBM,April 2026 test,$10m+,31,29.08,33.26,6127930.88,8523761.47,-0.8652
