@@ -59,6 +59,4 @@ With the dependencies installed, run this from the repository root:
 python -m streamlit run app.py
 ```
 
-Use `python3` instead of `python` in both commands if that is how you invoke your Python environment. Open [http://localhost:8501](http://localhost:8501) if the browser does not open automatically.
-
 Enter the property address and details to get an estimate. Address lookup sends the entered address to the U.S. Census Geocoder on submission; manual coordinates are also supported. The app applies the saved preprocessing and checks feature names and order against both fitted models before predicting. The result is an estimate, not an appraisal or a prediction interval.
