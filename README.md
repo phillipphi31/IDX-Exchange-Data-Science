@@ -32,7 +32,8 @@ The results cover **10,080 eligible holdout sales after preprocessing**. The ble
 
 ## Reproduce Training and Evaluation
 
-1. **Company access required:** Obtain the monthly listing and sold CSVs and the school district shapefile bundle from the project team. Place them in `Listing csv/`, `Sold csv/`, and `DistrictAreas2425/`, respectively.
+1. **Company access required:** Obtain the monthly listing and sold CSVs, the school district shapefile bundle, and `private_preprocessing_overrides.json` from the project team. Place the CSVs in `Listing csv/` and `Sold csv/`, the shapefile bundle in `DistrictAreas2425/`, and the overrides file in the repository root. Do not commit these files to the public repository.
+
 2. From the repository root, install the Python dependencies. Use the model-export environment’s package versions when loading the saved artifacts.
 
    ```bash
@@ -50,7 +51,7 @@ The results cover **10,080 eligible holdout sales after preprocessing**. The ble
 
 ## Launch the Streamlit App
 
-**You can skip training if you have the saved artifacts.** Authorized company users can obtain `avm_models.joblib`, `avm_preprocessing.joblib`, and the `DistrictAreas2425/` shapefile bundle separately from the project team. Put them alongside [app.py](app.py). Raw MLS CSVs are not required to launch the app.
+**You can skip training if you have the saved artifacts.** Authorized company users can obtain `avm_models.joblib`, `avm_preprocessing.joblib`, and the `DistrictAreas2425/` shapefile bundle from the project team. Place them alongside [app.py](app.py) in the repository root. The app does not require the raw MLS data or the preprocessing overrides file.
 
 With the dependencies installed, run this from the repository root:
 
