@@ -1,23 +1,63 @@
-# Housing Prediction Model
+# California Housing Price Prediction
 
-### Overview
+## Overview
 
-In this repository, we attempt to process and clean historical housing data in order to create various machine learning models aimed at predicting the final selling price of single family residence homes in California. We do not account for days on the market or other market related factors, we only make predictions based on readily available features of the house, such as lot size and number of bathrooms. Our created models are linear regression, decision tree, random forest, XGBoost, and LightGBM. 
+This project attempts to estimate the closing sale price of California single-family homes using property characteristics such as living area, lot size, bedrooms, bathrooms, and year built, along with location and school district features.
 
-### Dataset Source
+## Dataset Source
 
-Our training and test datasets were obtained through the California Regional MLS, extracting information from February 2025 - April 2026. We utilized both listings and sold datasets, merging the two sources to create one cohesive table. It is important to note that not all of the records were clean, and there were clear errors within many of the rows, so further preprocessing may be needed to improve performance and reliability.
+We utilized data from California Regional MLS listing and sold records from February 2025 through April 2026. The raw MLS data is not included in this public repository. 
 
-### Preprocessing
+## Preprocessing
 
-After choosing our desired predictors from the available features, and combining the listing and sold datasets, we had to remove duplicate columns that were present in the listing data. We had to get rid of the FireplacesTotal feature since it exclusively contained missing values, which conflicted with the results from FireplaceYN. Furthermore, some homes contained closing price conflicts between the two datasets, so they were removed from our data since there was no definitive way to determine the correct value, we had our suspicions but nothing concrete. Many lot sizes were concerningly small or large, requiring manual auditing to determine needed actions. Missing values from YearBuilt, LotSizeSquareFeet, LivingArea, Longitude, Latitude, BathroomsTotalInteger, GarageSpaces, and ParkingTotal were removed since they comprised a relatively small subset of our data, and we thought it was better to remove them than impute them incorrectly. BedroomsTotal, LivingArea, LotSizeSquareFeet with values of 0 were also removed for similar reasons. For categorical encoding, we changed yes/no columns to 1/0, replaced missing GarageSpaces and ParkingTotal with the median value, and performed target encoding on the city feature. Finally, we split the data into training, validation, and test sets.
+- Removed exact duplicates and excluded records with unresolved listing-key or closing-price conflicts. We also reviewed unusual lot sizes and filtered invalid values and missing required fields.
+- Converted yes/no fields to binary values. Filled missing garage spaces, parking spaces that remained missing after cleaning, and annual association fees with training-set medians, using flags to distinguish imputed values from recorded values.
+- Calculated living area per bedroom and matched property coordinates to school district boundaries.
+- Target-encoded city, ZIP code, and school district. Training rows were encoded out of fold, and validation and test rows used encoders fitted on training data.
 
-Afterwards, we implemented geospatial analysis on the previously cleaned datasets, introducing details about surrounding school districts for each home, and we did separate training on these sets.
+## Models Tested and Best Results
 
-### Models Tested
+We compared **linear regression, decision tree, random forest, XGBoost, and LightGBM** machine learning models. We selected an **84% LightGBM / 16% XGBoost** blend using validation metric results, favoring median absolute percentage error (MdAPE). The final models were refitted with the validation sets included and evaluated on the separate April 2026 test holdout. Shown below are the test metric results of our LightGBM, our best standalone model, and 84/16 LightGBM/XGBoost models.
 
-We tested linear regression, decision tree, random forest, XGBoost, and LightGBM models. With regard to our geospatial analysis version, the linear regression and decision tree models performed the worst since they had the worst metrics for R^2, MdAPE, MAPE, MedAE, MAE, and RMSE. There is a significant jump in test results with our Random Forest, XGBoost, and LightGBM models, each performing with an R^2 value of at least 0.77. 
+| Metric | Standalone LightGBM | Final 84/16 blend |
+|---|---:|---:|
+| R² | 0.8066 | **0.8122** |
+| MdAPE | 7.59% | **7.57%** |
+| MAPE | 11.76% | **11.71%** |
+| Median absolute error | $68,538.32 | **$68,221.94** |
+| MAE | $183,832.25 | **$181,738.78** |
+| RMSE | $609,331.81 | **$600,413.96** |
 
-Our final model was LightGBM because our validation set testing showed the most promising results with it, and our R^2, MdAPE, MAPE, MedAE, MAE, and RMSE results were 0.8066, 7.59, 11.76, 68538.32, 183832.25, and 609331.81, respectively.
+The results cover **10,080 eligible holdout sales after preprocessing**. The blend performed best on homes selling for $500K–$1M (5.72% MdAPE) but was less reliable for luxury homes. See [metrics_summary.csv](metrics_summary.csv) for more results and evaluation metrics.
 
+## Reproduce Training and Evaluation
 
+1. **Company access required:** Obtain the monthly listing and sold CSVs and the school district shapefile bundle from the project team. Place them in `Listing csv/`, `Sold csv/`, and `DistrictAreas2425/`, respectively.
+2. From the repository root, install the Python dependencies. Use the model-export environment’s package versions when loading the saved artifacts.
+
+   ```bash
+   python -m pip install jupyter matplotlib numpy pandas scikit-learn geopandas joblib lightgbm xgboost streamlit requests
+   ```
+
+3. Open the notebooks in Jupyter or VS Code. Replace any machine-specific absolute paths with paths to your local repository, and run the notebooks from the repository root in this order:
+
+- [02_preprocessing.ipynb](02_preprocessing.ipynb)
+- [03_baseline_model.ipynb](03_baseline_model.ipynb)
+- [04_model_comparison.ipynb](04_model_comparison.ipynb)
+- [02_final_preprocessing.ipynb](02_final_preprocessing.ipynb)
+- [05_advanced_models.ipynb](05_advanced_models.ipynb)
+- [06_evaluation.ipynb](06_evaluation.ipynb)
+
+## Launch the Streamlit App
+
+**You can skip training if you have the saved artifacts.** Authorized company users can obtain `avm_models.joblib`, `avm_preprocessing.joblib`, and the `DistrictAreas2425/` shapefile bundle separately from the project team. Put them alongside [app.py](app.py). Raw MLS CSVs are not required to launch the app.
+
+With the dependencies installed, run this from the repository root:
+
+```bash
+python -m streamlit run app.py
+```
+
+Use `python3` instead of `python` in both commands if that is how you invoke your Python environment. Open [http://localhost:8501](http://localhost:8501) if the browser does not open automatically.
+
+Enter the property address and details to get an estimate. Address lookup sends the entered address to the U.S. Census Geocoder on submission; manual coordinates are also supported. The app applies the saved preprocessing and checks feature names and order against both fitted models before predicting. The result is an estimate, not an appraisal or a prediction interval.
