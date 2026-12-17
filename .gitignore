@@ -1,6 +1,11 @@
 *.csv
 *.pdf
 *.py
+!/avm_inference.py
+!/app.py
+*.joblib
+/private_preprocessing_overrides.json
+__pycache__/
 *.cpg
 *.dbf
 *.prj
