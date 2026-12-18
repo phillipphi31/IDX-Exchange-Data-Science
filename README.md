@@ -51,7 +51,7 @@ The results cover **10,080 eligible holdout sales after preprocessing**. The ble
 2. From the repository root, install the Python dependencies. Use the model-export environment’s package versions when loading the saved artifacts.
 
    ```bash
-   python -m pip install jupyter matplotlib numpy pandas scikit-learn geopandas joblib lightgbm xgboost streamlit requests
+   python -m pip install jupyter matplotlib numpy pandas scikit-learn geopandas seaborn statsmodels joblib lightgbm xgboost streamlit requests
    ```
 
 3. Open the notebooks in Jupyter or VS Code. Replace any machine-specific absolute paths with paths to your local repository, and run the notebooks from the repository root in this order:
