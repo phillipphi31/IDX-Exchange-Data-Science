@@ -21,14 +21,14 @@ We compared **linear regression, decision tree, random forest, XGBoost, and Ligh
 
 Shown below are the test metric results of our models before reintroducing the validation sets
 
-| Model | Test R² | MdAPE | MAPE |
+| Model | Test R² | MdAPE | MAPE | MedAE ($) | MAE ($) | RMSE ($) |
 |---|---:|---:|---:|---:|---:|---:|
-| Linear Regression | 0.7044 | 19.46% | 28.22% | 190224.57 | 322149.22 | 753238.54 |
-| Decision Tree | 0.5475 | 11.70% | 18.10% | 105000.00 | 278855.45 | 932015.59 |
-| Random Forest | 0.8101 | 8.10% | 12.83% | 74195.55 | 197315.64 | 609392.20 |
-| XGBoost | 0.8069 | 8.00% | 12.39% | 72578.56 | 186786.94 | 608751.12 |
-| LightGBM | 0.8102 | 7.59% | 11.85% | 68261.95 | 184148.71 | 603669.15 |
-| LightGBM/XGBoost blend | 0.8142 | 7.59% | 11.80% | 68524.49 | 182515.52 | 597167.61 |
+| Linear Regression | 0.7044 | 19.46% | 28.22% | 190,224.57 | 322,149.22 | 753,238.54 |
+| Decision Tree | 0.5475 | 11.70% | 18.10% | 105,000.00 | 278,855.45 | 932,015.59 |
+| Random Forest | 0.8101 | 8.10% | 12.83% | 72,849.86 | 194,376.88 | 603,685.50 |
+| XGBoost | 0.8069 | 8.00% | 12.39% | 72,578.56 | 186,786.94 | 608,751.12 |
+| LightGBM | 0.8102 | 7.59% | 11.85% | 68,261.95 | 184,148.71 | 603,669.15 |
+| LightGBM/XGBoost blend | 0.8142 | 7.59% | 11.80% | 68,524.49 | 182,515.52 | 597,167.61 |
 
 
 Shown below are the test metric results of 84/16 LightGBM/XGBoost model after reintroducing the validation sets to our training data.
