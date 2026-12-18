@@ -17,16 +17,30 @@ We utilized data from California Regional MLS listing and sold records from Febr
 
 ## Models Tested and Best Results
 
-We compared **linear regression, decision tree, random forest, XGBoost, and LightGBM** machine learning models. We selected an **84% LightGBM / 16% XGBoost** blend using validation metric results, favoring median absolute percentage error (MdAPE). The final models were refitted with the validation sets included and evaluated on the separate April 2026 test holdout. Shown below are the test metric results of our LightGBM, our best standalone model, and 84/16 LightGBM/XGBoost models.
+We compared **linear regression, decision tree, random forest, XGBoost, and LightGBM** machine learning models. We selected an **84% LightGBM / 16% XGBoost** blend using validation metric results, favoring median absolute percentage error (MdAPE). The final models were refitted with the validation sets included and evaluated on the separate April 2026 test holdout. 
 
-| Metric | Standalone LightGBM | Final 84/16 blend |
-|---|---:|---:|
-| R² | 0.8066 | **0.8122** |
-| MdAPE | 7.59% | **7.57%** |
-| MAPE | 11.76% | **11.71%** |
-| Median absolute error | $68,538.32 | **$68,221.94** |
-| MAE | $183,832.25 | **$181,738.78** |
-| RMSE | $609,331.81 | **$600,413.96** |
+Shown below are the test metric results of our models before reintroducing the validation sets
+
+| Model | Test R² | MdAPE | MAPE |
+|---|---:|---:|---:|---:|---:|---:|
+| Linear Regression | 0.7044 | 19.46% | 28.22% | 190224.57 | 322149.22 | 753238.54 |
+| Decision Tree | 0.5475 | 11.70% | 18.10% | 105000.00 | 278855.45 | 932015.59 |
+| Random Forest | 0.8101 | 8.10% | 12.83% | 74195.55 | 197315.64 | 609392.20 |
+| XGBoost | 0.8069 | 8.00% | 12.39% | 72578.56 | 186786.94 | 608751.12 |
+| LightGBM | 0.8102 | 7.59% | 11.85% | 68261.95 | 184148.71 | 603669.15 |
+| LightGBM/XGBoost blend | 0.8142 | 7.59% | 11.80% | 68524.49 | 182515.52 | 597167.61 |
+
+
+Shown below are the test metric results of 84/16 LightGBM/XGBoost model after reintroducing the validation sets to our training data.
+
+| Metric | Final 84/16 blend |
+|---|---:|
+| R² |**0.8122** |
+| MdAPE | **7.57%** |
+| MAPE | **11.71%** |
+| Median absolute error | **$68,221.94** |
+| MAE | **$181,738.78** |
+| RMSE | **$600,413.96** |
 
 The results cover **10,080 eligible holdout sales after preprocessing**. The blend performed best on homes selling for $500K–$1M (5.72% MdAPE) but was less reliable for luxury homes. See [metrics_summary.csv](metrics_summary.csv) for more results and evaluation metrics.
 
